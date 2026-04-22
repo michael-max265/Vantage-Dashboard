@@ -4,14 +4,14 @@
 
 import { useCallback, useRef } from 'react'
 import { useStore } from '@/store'
-import type { CategoricalChartState } from 'recharts/types/chart/types'
 
 export function useChartSync() {
   const setHoveredTimestamp = useStore((s) => s.setHoveredTimestamp)
   const rafIdRef = useRef<number | null>(null)
 
   const onChartMouseMove = useCallback(
-    (state: CategoricalChartState) => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (state: any) => {
       if (rafIdRef.current !== null) return
 
       rafIdRef.current = requestAnimationFrame(() => {

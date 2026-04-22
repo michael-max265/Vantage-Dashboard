@@ -229,6 +229,7 @@ export const AllocationDonut = memo(function AllocationDonut() {
                 dataKey="value"
                 stroke="#0f0f0f"
                 strokeWidth={3}
+                // @ts-expect-error Recharts v3 types missing activeIndex
                 activeIndex={activeIdx ?? undefined}
                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 activeShape={renderActiveShape as any}

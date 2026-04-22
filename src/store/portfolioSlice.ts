@@ -32,7 +32,7 @@ export interface PortfolioSlice {
   toggleSimulation: () => void
 }
 
-let simulationTimer: NodeJS.Timeout | null = null
+let simulationTimer: ReturnType<typeof setTimeout> | null = null
 // Throttle toasts to one per 5 s to avoid overwhelming the UI
 let lastToastTime = 0
 const TOAST_THROTTLE_MS = 5_000

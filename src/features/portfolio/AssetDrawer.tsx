@@ -6,7 +6,7 @@ import { memo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useStore } from '@/store'
 import { useShallow } from 'zustand/react/shallow'
-import { formatCurrency, formatPercent, formatNumber } from '@/utils/format.utility'
+import { formatCurrency, formatPercent, formatNumber, formatDate } from '@/utils/format.utility'
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip } from 'recharts'
 import { Portal } from '@/components/ui/Portal'
 
@@ -87,7 +87,9 @@ export const AssetDrawer = memo(function AssetDrawer() {
                             contentStyle={{ background: '#161616', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px' }} 
                             itemStyle={{ color: '#fff', fontFamily: 'var(--font-mono)' }}
                             labelStyle={{ color: 'rgba(255,255,255,0.5)', fontFamily: 'var(--font-mono)', fontSize: '12px' }}
-                            formatter={(value: number) => [formatCurrency(value), 'Price']}
+                            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                            formatter={(value: any) => [formatCurrency(value as number), 'Price']}
+                            labelFormatter={(label) => formatDate(label as number)}
                         />
                         <Line
                           type="monotone"
